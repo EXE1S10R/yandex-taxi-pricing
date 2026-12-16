@@ -24,7 +24,7 @@ func GetWeatherMultiplier(weather WeatherData) float64 {
 	case Snow:
 		multiplier += 0.15
 	}
-	if weather.WindSpeed >= 15 {
+	if weather.WindSpeed > 15 {
 		multiplier += 0.1
 	}
 	return multiplier
