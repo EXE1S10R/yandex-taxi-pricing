@@ -1,4 +1,4 @@
-package main
+package pricing
 
 type TripParameters struct {
 	Distance float64
@@ -13,4 +13,3 @@ const (
 func CalculateBasePrice(trip TripParameters) float64 {
 	return trip.Distance*pricePerKm + trip.Duration*pricePerMinute
 }
-

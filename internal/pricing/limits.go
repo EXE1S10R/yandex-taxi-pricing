@@ -1,4 +1,4 @@
-package main
+package pricing
 
 const (
 	minPrice = 99.0
