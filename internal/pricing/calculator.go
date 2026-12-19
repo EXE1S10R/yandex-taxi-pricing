@@ -1,6 +1,7 @@
 package pricing
 
 import (
+	"fmt"
 	"math"
 	"time"
 )
@@ -10,7 +11,11 @@ type PriceCalculator struct {
 }
 
 func (c *PriceCalculator) CalculatePrice(trip TripParameters, now time.Time, weather WeatherData, lat, lng float64) float64 {
-	base := CalculateBasePrice(trip)
+	base, err := CalculateBasePrice(trip)
+	if err != nil {
+		panic(fmt.Sprintf("%v \nDistance: %f \nDuration: %f", err, trip.Distance, trip.Duration))
+	}
+
 	timeMult := GetTimeMultiplier(now)
 	weatherMult := GetWeatherMultiplier(weather)
 	trafficMult := GetTrafficMultiplier(c.TrafficClient.GetTrafficLevel(lat, lng))
