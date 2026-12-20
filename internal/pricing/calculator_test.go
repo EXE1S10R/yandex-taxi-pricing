@@ -13,7 +13,7 @@ func TestCalculateBasePrice(t *testing.T) {
 		wantErr   error
 	}
 
-	baseTestCases := []baseStructCase{
+	tests := []baseStructCase{
 		{
 			name:      "Обычная поездка 1",
 			trip:      TripParameters{Distance: 5, Duration: 10},
@@ -46,7 +46,7 @@ func TestCalculateBasePrice(t *testing.T) {
 		},
 	}
 
-	for _, tc := range baseTestCases {
+	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			gotValue, gotErr := CalculateBasePrice(tc.trip)
 
@@ -65,7 +65,7 @@ func (c *fixedTrafficClient) GetTrafficLevel(lat, lng float64) int {
 	return c.level
 }
 func TestCalculatePrice(t *testing.T) {
-	type CalcStructCase struct {
+	type testCase struct {
 		name                string
 		trip                TripParameters
 		now                 time.Time
@@ -75,7 +75,7 @@ func TestCalculatePrice(t *testing.T) {
 		level               int
 	}
 
-	baseTestCases := []CalcStructCase{
+	tests := []testCase{
 		{
 			name:      "Обычная поездка",
 			trip:      TripParameters{Distance: 8.5, Duration: 20},
@@ -144,7 +144,7 @@ func TestCalculatePrice(t *testing.T) {
 		},
 	}
 
-	for _, tc := range baseTestCases {
+	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			calculator := PriceCalculator{
 				TrafficClient: &fixedTrafficClient{level: tc.level},
