@@ -106,7 +106,7 @@ func TestCalculatePrice(t *testing.T) {
 			lat:       55.751244,
 			lng:       37.618423,
 			level:     1,
-			wantPrice: 216,
+			wantPrice: 0,
 			wantErr:   ErrNegativeMetrics,
 		},
 		{
