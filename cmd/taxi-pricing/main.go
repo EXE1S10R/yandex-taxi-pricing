@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"time"
@@ -35,12 +36,22 @@ var demoInput = mainTestClient{
 }
 
 func main() {
+	distance := flag.Float64("distance", demoInput.trip.Distance, "Расстояние поездки")
+	duration := flag.Float64("duration", demoInput.trip.Duration, "Время поездки")
+
+	flag.Parse()
+
+	trip := pricing.TripParameters{
+		Duration: *duration,
+		Distance: *distance,
+	}
+
 	calculator := pricing.PriceCalculator{
 		TrafficClient: &fixedTrafficClient{level: demoInput.trafficLevel},
 	}
 
 	price, err := calculator.CalculatePrice(
-		demoInput.trip,
+		trip,
 		demoInput.clientTime,
 		demoInput.clientWeather,
 		demoInput.lat,
@@ -48,9 +59,9 @@ func main() {
 	)
 
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Ошибка расчёта: %v\nРасстояние: %g км\nВремя: %g мин\n", 
-		err, demoInput.trip.Distance, demoInput.trip.Duration)
-		
+		fmt.Fprintf(os.Stderr, "Ошибка: %v\nРасстояние: %g км\nВремя: %g мин\n",
+			err, trip.Distance, trip.Duration)
+
 		os.Exit(1)
 	}
 	fmt.Printf("Ваша цена: %.0f руб.\n", price)
