@@ -9,9 +9,9 @@ import (
 )
 
 var (
-	ErrTrafficMetrics error = errors.New("Значение трафика лежит вне пределов 1-10")
-	ErrWindMetrics    error = errors.New("Значение скорости ветра лежит вне пределов 0-30")
-	ErrTimeMetrics    error = errors.New("Времени не подходит под формат \"гг.мм.дд.чч.мин.сс\"")
+	ErrTrafficMetrics = errors.New("Значение трафика лежит вне пределов 1-10")
+	ErrWindMetrics    = errors.New("Значение скорости ветра лежит вне пределов 0-30")
+	ErrTimeMetrics    = errors.New("Неверный формат времени")
 )
 
 const timeLayout = "2006.01.02.15.04.05"
@@ -47,7 +47,7 @@ func parseFlags(args []string) (tripInput, error) {
 			return nil
 		})
 	timeText := fs.String("time", demoInput.departureTime.Format(timeLayout),
-		"Время отправления в формате \"гг.мм.дд.чч.мин.сс\"")
+		"Время отправления, например 2026.12.21.15.30.00 (UTC)")
 
 	if err := fs.Parse(args); err != nil {
 		return tripInput{}, err

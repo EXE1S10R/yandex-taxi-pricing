@@ -15,7 +15,7 @@ const (
 )
 
 var (
-	ErrNegativeMetrics  = errors.New("distance and duration cannot be negative")
+	ErrNegativeMetrics = errors.New("distance and duration cannot be negative")
 )
 
 func CalculateBasePrice(trip TripParameters) (float64, error) {
@@ -24,8 +24,8 @@ func CalculateBasePrice(trip TripParameters) (float64, error) {
 		return 0, ErrNegativeMetrics
 	case trip.Duration < 0:
 		return 0, ErrNegativeMetrics
-	}// Обработки нулевого расстояния и времени нет,
+	} // Обработки нулевого расстояния и времени нет,
 	// потому что это означало бы что клиент отменил заказ и этим занимается другая ветка
-	
+
 	return trip.Distance*pricePerKm + trip.Duration*pricePerMinute, nil
 }
