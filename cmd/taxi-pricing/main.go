@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -36,39 +37,32 @@ var demoInput = tripInput{
 }
 
 func main() {
-	distance := flag.Float64("distance", demoInput.trip.Distance, "Расстояние поездки в километрах")
-	duration := flag.Float64("duration", demoInput.trip.Duration, "Продолжительность поездки в минутах")
-	traffic := flag.Int("traffic", demoInput.trafficLevel, "Уровень трафика 1-10 баллов")
+	input, err := parseFlags(os.Args[1:])
 
-	flag.Parse()
+	if errors.Is(err, flag.ErrHelp) {
+		return
+	}
 
-	if *traffic < 1 || *traffic > 10 {
-		fmt.Fprintf(os.Stderr,
-			"Ошибка: \"Значение трафика лежит вне диапазона 1-10\"\nПолучено: %d\n", *traffic)
-
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Ошибка: %v\n", err)
 		os.Exit(1)
 	}
 
-	trip := pricing.TripParameters{
-		Duration: *duration,
-		Distance: *distance,
-	}
-
 	calculator := pricing.PriceCalculator{
-		TrafficClient: &fixedTrafficClient{level: *traffic},
+		TrafficClient: &fixedTrafficClient{level: input.trafficLevel},
 	}
 
 	price, err := calculator.CalculatePrice(
-		trip,
-		demoInput.departureTime,
-		demoInput.weather,
-		demoInput.lat,
-		demoInput.lng,
+		input.trip,
+		input.departureTime,
+		input.weather,
+		input.lat,
+		input.lng,
 	)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Ошибка: %v\nРасстояние: %g км\nВремя: %g мин\n",
-			err, trip.Distance, trip.Duration)
+			err, input.trip.Distance, input.trip.Duration)
 
 		os.Exit(1)
 	}
