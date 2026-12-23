@@ -15,7 +15,7 @@ type testCase struct {
 	args        []string
 	want        tripInput
 	wantErr     error
-	errContains string // Для ошибок пакета flag без отдельной переменной ошибки.
+	errContains string
 }
 
 func TestParseFlags(t *testing.T) {
